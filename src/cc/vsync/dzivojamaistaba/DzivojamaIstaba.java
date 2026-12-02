@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 public class DzivojamaIstaba {
 	public static void main(String[] args) {
 		ArrayList<Object> konsoles = new ArrayList<Object>();
-		String[] darbibas = {"Jauna konsole", "Konsoļu saraksts", "Dzēst konsoli", "Aizvērt"};
+		String[] darbibas = {"Jauna konsole", "Izsaukt metodi", "Konsoļu saraksts", "Dzēst konsoli", "Aizvērt"};
 		String izvelne;
 
 		do {
@@ -22,6 +22,9 @@ public class DzivojamaIstaba {
 					konsoles.add(konsole);
 					JOptionPane.showMessageDialog(null, "Konsole pievienota!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
 				}
+				break;
+			case "Izsaukt metodi":
+				izsauktMetodi(konsoles);
 				break;
 			case "Konsoļu saraksts":
 				apskatitKonsoles(konsoles);
@@ -139,9 +142,45 @@ public class DzivojamaIstaba {
 	}
 
 	private static void dzestKonsoli(ArrayList<Object> konsoles) {
+		int indekss = izveletiesKonsoli(konsoles, "Dzēst konsoli");
+		if (indekss < 0) return;
+
+		String apraksts = aprakstitKonsoli(konsoles.get(indekss));
+		String apstiprinajums = jautat("Vai dzēst izvēlēto konsoli?\n" + apraksts);
+		if (!"Jā".equals(apstiprinajums)) return;
+
+		konsoles.remove(indekss);
+		JOptionPane.showMessageDialog(null, "Konsole dzēsta!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	private static void izsauktMetodi(ArrayList<Object> konsoles) {
+		int indekss = izveletiesKonsoli(konsoles, "Izsaukt metodi");
+		if (indekss < 0) return;
+
+		Konsole konsole = (Konsole)konsoles.get(indekss);
+		String[] metodes = {"Ieslēgt", "Izslēgt", "Pārbaudīt stāvokli"};
+		String metode = (String)JOptionPane.showInputDialog(null, "Izvēlies metodi!", "Izsaukt metodi",
+				JOptionPane.QUESTION_MESSAGE, null, metodes, metodes[0]);
+		if (metode == null) return;
+
+		switch (metode) {
+		case "Ieslēgt":
+			konsole.ieslegt();
+			break;
+		case "Izslēgt":
+			konsole.izslegt();
+			break;
+		}
+
+		String stavoklis = konsole.irIeslegta() ? "Konsole ir ieslēgta." : "Konsole ir izslēgta.";
+		JOptionPane.showMessageDialog(null, konsole.noteiktModeli() + "\n" + stavoklis,
+				"Konsoles stāvoklis", JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	private static int izveletiesKonsoli(ArrayList<Object> konsoles, String virsraksts) {
 		if (konsoles.isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Sarakstā vēl nav konsoļu!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
-			return;
+			return -1;
 		}
 
 		ArrayList<String> izveles = new ArrayList<String>();
@@ -149,14 +188,9 @@ public class DzivojamaIstaba {
 			izveles.add((i + 1) + ". " + aprakstitKonsoli(konsoles.get(i)));
 		}
 
-		String izvele = (String)JOptionPane.showInputDialog(null, "Izvēlies konsoli, kuru dzēst!", "Dzēst konsoli",
+		String izvele = (String)JOptionPane.showInputDialog(null, "Izvēlies konsoli!", virsraksts,
 				JOptionPane.QUESTION_MESSAGE, null, izveles.toArray(), izveles.get(0));
-		if (izvele == null) return;
-		String apstiprinajums = jautat("Vai dzēst izvēlēto konsoli?\n" + izvele);
-		if (!"Jā".equals(apstiprinajums)) return;
-
-		konsoles.remove(izveles.indexOf(izvele));
-		JOptionPane.showMessageDialog(null, "Konsole dzēsta!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+		return izveles.indexOf(izvele);
 	}
 
 	private static String aprakstitKonsoli(Object objekts) {
