@@ -8,8 +8,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JOptionPane;
-
 class FailuApstrade {
 	static void saglabat(ArrayList<Object> konsoles) throws IOException {
 		Path fails = Paths.get("konsoles.txt");
@@ -18,21 +16,26 @@ class FailuApstrade {
 			Konsole konsole = (Konsole)objekts;
 			String dati = konsole.noteiktModeli() + ";" + konsole.noteiktCenu() + ";"
 					+ konsole.noteiktAtminasApjomu() + ";" + konsole.irIeslegta();
+			String speles = "";
+			String[] nosaukumi = konsole.noteiktSpeles();
+			for (int i = 0; i < nosaukumi.length; i++) {
+				speles += ";" + nosaukumi[i] + ";" + konsole.noteiktSpelesIzmeru(i);
+			}
 
 			if (objekts instanceof Playstation) {
 				Playstation playstation = (Playstation)objekts;
 				rindas.add("PlayStation;" + dati + ";" + playstation.atbalstaVR() + ";"
-						+ playstation.irPlusAbonements() + ";" + playstation.irDualSenseEdgePults());
+						+ playstation.irPlusAbonements() + ";" + playstation.irDualSenseEdgePults() + speles);
 			} else {
 				Xbox xbox = (Xbox)objekts;
 				rindas.add("XBOX;" + dati + ";" + xbox.irGamePassAbonements() + ";"
-						+ xbox.atbalstaAtruAtsaksanu() + ";" + xbox.noteiktPapilduAtminu());
+						+ xbox.atbalstaAtruAtsaksanu() + ";" + xbox.noteiktPapilduAtminu() + speles);
 			}
 		}
 		Files.write(fails, rindas);
 	}
 
-	static ArrayList<Object> ieladet() {
+	static ArrayList<Object> ieladet() throws IOException {
 		Path fails = Paths.get("konsoles.txt");
 		ArrayList<Object> konsoles = new ArrayList<Object>();
 		List<String> rindas;
@@ -40,13 +43,11 @@ class FailuApstrade {
 			rindas = Files.readAllLines(fails);
 		} catch (NoSuchFileException e) {
 			return konsoles;
-		} catch (IOException e) {
-			JOptionPane.showMessageDialog(null, "Kļūda nolasot konsoles datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
-			return konsoles;
 		}
 
 		for (String rinda : rindas) {
 			String[] dati = rinda.split(";", -1);
+			if (dati.length < 8 || dati.length % 2 != 0) continue;
 
 			String modelis = dati[1];
 			double cena = Double.parseDouble(dati[2]);
@@ -72,6 +73,9 @@ class FailuApstrade {
 			}
 
 			if (ieslegta) konsole.ieslegt();
+			for (int i = 8; i < dati.length; i += 2) {
+				konsole.instaletSpeli(dati[i], Integer.parseInt(dati[i + 1]));
+			}
 			konsoles.add(konsole);
 		}
 		return konsoles;

@@ -34,6 +34,10 @@ public class Xbox extends Konsole {
 		this.atraAtsaksana = atraAtsaksana;
 	}
 
+	public long noteiktBrivoAtminu() {
+		return super.noteiktBrivoAtminu() + papilduAtminaGB;
+	}
+
 	public int noteiktPapilduAtminu() {
 		return papilduAtminaGB;
 	}

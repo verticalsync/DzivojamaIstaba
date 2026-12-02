@@ -2,6 +2,7 @@ package cc.vsync.dzivojamaistaba;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import javax.swing.JOptionPane;
 
@@ -10,7 +11,7 @@ public class DzivojamaIstaba {
 		ArrayList<Object> konsoles;
 		try {
 			konsoles = FailuApstrade.ieladet();
-		} catch (NumberFormatException e) {
+		} catch (IOException | NumberFormatException e) {
 			JOptionPane.showMessageDialog(null, "Neizdevās ielādēt saglabātos datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
 			return;
 		}
@@ -166,23 +167,91 @@ public class DzivojamaIstaba {
 		if (indekss < 0) return;
 
 		Konsole konsole = (Konsole)konsoles.get(indekss);
-		String[] metodes = {"Ieslēgt", "Izslēgt", "Pārbaudīt stāvokli"};
-		String metode = (String)JOptionPane.showInputDialog(null, "Izvēlies metodi!", "Izsaukt metodi",
-				JOptionPane.QUESTION_MESSAGE, null, metodes, metodes[0]);
-		if (metode == null) return;
+		String[] metodes = {"Ieslēgt", "Izslēgt", "Pārbaudīt stāvokli", "Instalēt spēli", "Palaist spēli", "Apturēt spēli"};
+		while (true) {
+			String metode = (String)JOptionPane.showInputDialog(null, "Izvēlies metodi!", konsole.noteiktModeli(),
+					JOptionPane.QUESTION_MESSAGE, null, metodes, metodes[0]);
+			if (metode == null) return;
 
-		switch (metode) {
-		case "Ieslēgt":
-			konsole.ieslegt();
-			break;
-		case "Izslēgt":
-			konsole.izslegt();
-			break;
+			switch (metode) {
+			case "Ieslēgt":
+				konsole.ieslegt();
+				break;
+			case "Izslēgt":
+				konsole.izslegt();
+				break;
+			case "Instalēt spēli":
+				instaletSpeli(konsole);
+				continue;
+			case "Palaist spēli":
+				palaistSpeli(konsole);
+				continue;
+			case "Apturēt spēli":
+				apturetSpeli(konsole);
+				continue;
+			}
+
+			String stavoklis = konsole.irIeslegta() ? "Konsole ir ieslēgta." : "Konsole ir izslēgta.";
+			JOptionPane.showMessageDialog(null, konsole.noteiktModeli() + "\n" + stavoklis,
+					"Konsoles stāvoklis", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+
+	private static void instaletSpeli(Konsole konsole) {
+		String[] speles = {"Minecraft", "Rocket League", "Fortnite", "Forza Horizon 5"};
+		int[] izmeri = {5, 25, 50, 120};
+		String[] izveles = new String[speles.length];
+		for (int i = 0; i < speles.length; i++) {
+			izveles[i] = speles[i] + " (" + izmeri[i] + " GB)";
 		}
 
-		String stavoklis = konsole.irIeslegta() ? "Konsole ir ieslēgta." : "Konsole ir izslēgta.";
-		JOptionPane.showMessageDialog(null, konsole.noteiktModeli() + "\n" + stavoklis,
-				"Konsoles stāvoklis", JOptionPane.INFORMATION_MESSAGE);
+		String izvele = (String)JOptionPane.showInputDialog(null,
+				"Izvēlies spēli! Brīvi " + konsole.noteiktBrivoAtminu() + " GB.", "Instalēt spēli",
+				JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
+		if (izvele == null) return;
+
+		int indekss = Arrays.asList(izveles).indexOf(izvele);
+		if (!konsole.instaletSpeli(speles[indekss], izmeri[indekss])) {
+			JOptionPane.showMessageDialog(null, "Spēle jau ir instalēta vai nepietiek brīvas vietas.",
+					"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		JOptionPane.showMessageDialog(null, "Spēle instalēta!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	private static void palaistSpeli(Konsole konsole) {
+		if (!konsole.irIeslegta()) {
+			JOptionPane.showMessageDialog(null, "Vispirms ieslēdz konsoli!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		if (konsole.irPalaistaSpele()) {
+			JOptionPane.showMessageDialog(null, "Vispirms apturi palaisto spēli!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		String[] speles = konsole.noteiktSpeles();
+		if (speles.length < 1) {
+			JOptionPane.showMessageDialog(null, "Konsolei vēl nav instalētu spēļu!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
+
+		String spele = (String)JOptionPane.showInputDialog(null, "Izvēlies spēli!", "Palaist spēli",
+				JOptionPane.QUESTION_MESSAGE, null, speles, speles[0]);
+		if (spele == null) return;
+		if (konsole.palaistSpeli(spele)) {
+			JOptionPane.showMessageDialog(null, "Palaista spēle " + spele, "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+
+	private static void apturetSpeli(Konsole konsole) {
+		if (!konsole.irPalaistaSpele()) {
+			JOptionPane.showMessageDialog(null, "Pašlaik neviena spēle nedarbojas!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
+
+		konsole.apturetSpeli();
+		JOptionPane.showMessageDialog(null, "Spēle apturēta!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	private static int izveletiesKonsoli(ArrayList<Object> konsoles, String virsraksts) {
