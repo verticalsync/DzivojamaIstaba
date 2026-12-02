@@ -16,12 +16,24 @@ public class Konsole {
 		return modelis;
 	}
 
+	public void iestatitModeli(String modelis) {
+		this.modelis = modelis;
+	}
+
 	public double noteiktCenu() {
 		return cena;
 	}
 
+	public void iestatitCenu(double cena) {
+		this.cena = cena;
+	}
+
 	public int noteiktAtminasApjomu() {
 		return atminasApjomsGB;
+	}
+
+	public void iestatitAtminasApjomu(int atminasApjomsGB) {
+		this.atminasApjomsGB = atminasApjomsGB;
 	}
 
 	public boolean irIeslegta() {

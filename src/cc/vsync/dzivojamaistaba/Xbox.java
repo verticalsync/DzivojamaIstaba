@@ -16,11 +16,23 @@ public class Xbox extends Konsole {
 		return gamePassAbonements;
 	}
 
+	public void iestatitGamePassAbonementu(boolean gamePassAbonements) {
+		this.gamePassAbonements = gamePassAbonements;
+	}
+
 	public boolean atbalstaAtruAtsaksanu() {
 		return atraAtsaksana;
 	}
 
+	public void iestatitAtruAtsaksanu(boolean atraAtsaksana) {
+		this.atraAtsaksana = atraAtsaksana;
+	}
+
 	public int noteiktPapilduAtminu() {
 		return papilduAtminaGB;
+	}
+
+	public void iestatitPapilduAtminu(int papilduAtminaGB) {
+		this.papilduAtminaGB = papilduAtminaGB;
 	}
 }

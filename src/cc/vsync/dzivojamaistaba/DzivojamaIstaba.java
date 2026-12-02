@@ -1,12 +1,19 @@
 package cc.vsync.dzivojamaistaba;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import javax.swing.JOptionPane;
 
 public class DzivojamaIstaba {
 	public static void main(String[] args) {
-		ArrayList<Object> konsoles = new ArrayList<Object>();
+		ArrayList<Object> konsoles;
+		try {
+			konsoles = FailuApstrade.ieladet();
+		} catch (NumberFormatException kluda) {
+			JOptionPane.showMessageDialog(null, "Neizdevās ielādēt saglabātos datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
 		String[] darbibas = {"Jauna konsole", "Izsaukt metodi", "Konsoļu saraksts", "Dzēst konsoli", "Aizvērt"};
 		String izvelne;
 
@@ -34,10 +41,16 @@ public class DzivojamaIstaba {
 				break;
 			}
 		} while (!izvelne.equals("Aizvērt"));
+
+		try {
+			FailuApstrade.saglabat(konsoles);
+		} catch (IOException kluda) {
+			JOptionPane.showMessageDialog(null, "Neizdevās saglabāt konsoļa datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 	private static Object izveidotKonsoli() {
-		String[] veidi = {"PlayStation", "Xbox"};
+		String[] veidi = {"PlayStation", "XBOX"};
 		String veids = (String)JOptionPane.showInputDialog(null, "Izvēlies konsoles veidu!", "Jauna konsole",
 				JOptionPane.QUESTION_MESSAGE, null, veidi, veidi[0]);
 		if (veids == null) return null;
@@ -47,10 +60,10 @@ public class DzivojamaIstaba {
 			modelis = jautat("Norādi konsoles modeli!", "Jauna konsole");
 			if (modelis == null) return null;
 			modelis = modelis.trim();
-			if (modelis.isEmpty()) {
-				JOptionPane.showMessageDialog(null, "Ievadi modeļa nosaukumu!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
-			}
-		} while (modelis.isEmpty());
+			if (!modelis.isEmpty() && !modelis.contains(";") && !modelis.contains("\n") && !modelis.contains("\r")) break;
+			JOptionPane.showMessageDialog(null, "Ievadi modeļa nosaukumu vienā rindā bez semikola!",
+					"Brīdinājums", JOptionPane.WARNING_MESSAGE);
+		} while (true);
 
 		double cena = ievaditCenu();
 		if (cena < 0) return null;
@@ -195,7 +208,7 @@ public class DzivojamaIstaba {
 
 	private static String aprakstitKonsoli(Object objekts) {
 		Konsole konsole = (Konsole)objekts;
-		String veids = objekts instanceof Playstation ? "PlayStation" : "Xbox";
+		String veids = objekts instanceof Playstation ? "PlayStation" : "XBOX";
 		return String.format("%s %s, %.2f EUR, %d GB",
 				veids, konsole.noteiktModeli(), konsole.noteiktCenu(), konsole.noteiktAtminasApjomu());
 	}

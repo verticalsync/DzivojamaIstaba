@@ -16,11 +16,23 @@ public class Playstation extends Konsole {
 		return vrAtbalsts;
 	}
 
+	public void iestatitVRAtbalstu(boolean vrAtbalsts) {
+		this.vrAtbalsts = vrAtbalsts;
+	}
+
 	public boolean irPlusAbonements() {
 		return plusAbonements;
 	}
 
+	public void iestatitPlusAbonementu(boolean plusAbonements) {
+		this.plusAbonements = plusAbonements;
+	}
+
 	public boolean irDualSenseEdgePults() {
 		return dualSenseEdgePults;
+	}
+
+	public void iestatitDualSenseEdgePulti(boolean dualSenseEdgePults) {
+		this.dualSenseEdgePults = dualSenseEdgePults;
 	}
 }

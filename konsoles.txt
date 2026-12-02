@@ -1,0 +1,2 @@
+PlayStation;asdasds;12.0;222;false;true;true;true
+XBOX;ergr;512.0;512;false;false;true;0
