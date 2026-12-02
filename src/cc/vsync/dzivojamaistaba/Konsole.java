@@ -12,6 +12,11 @@ public class Konsole {
 		this.atminasApjomsGB = atminasApjomsGB;
 	}
 
+	public String aprakstit() {
+		return String.format("Modelis: %s%nCena: %.2f EUR%nAtmiņa: %d GB%nStāvoklis: %s",
+				modelis, cena, atminasApjomsGB, ieslegta ? "Ieslēgta" : "Izslēgta");
+	}
+
 	public String noteiktModeli() {
 		return modelis;
 	}

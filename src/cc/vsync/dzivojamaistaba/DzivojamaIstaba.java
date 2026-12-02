@@ -10,7 +10,7 @@ public class DzivojamaIstaba {
 		ArrayList<Object> konsoles;
 		try {
 			konsoles = FailuApstrade.ieladet();
-		} catch (NumberFormatException kluda) {
+		} catch (NumberFormatException e) {
 			JOptionPane.showMessageDialog(null, "Neizdevās ielādēt saglabātos datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
 			return;
 		}
@@ -44,7 +44,7 @@ public class DzivojamaIstaba {
 
 		try {
 			FailuApstrade.saglabat(konsoles);
-		} catch (IOException kluda) {
+		} catch (IOException e) {
 			JOptionPane.showMessageDialog(null, "Neizdevās saglabāt konsoļa datus!", "Kļūda", JOptionPane.ERROR_MESSAGE);
 		}
 	}
@@ -105,7 +105,7 @@ public class DzivojamaIstaba {
 			try {
 				double cena = Double.parseDouble(ievade.trim().replace(',', '.'));
 				if (cena >= 0 && cena <= Double.MAX_VALUE) return cena;
-			} catch (NumberFormatException kluda) {
+			} catch (NumberFormatException e) {
 			}
 
 			JOptionPane.showMessageDialog(null, "Ievadi cenu, kas ir vismaz 0 EUR!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
@@ -120,7 +120,7 @@ public class DzivojamaIstaba {
 			try {
 				int atmina = Integer.parseInt(ievade.trim());
 				if (atmina >= minimums) return atmina;
-			} catch (NumberFormatException kluda) {
+			} catch (NumberFormatException e) {
 			}
 
 			JOptionPane.showMessageDialog(null, "Ievadi veselu skaitli, kas ir vismaz " + minimums + "!",
@@ -141,17 +141,12 @@ public class DzivojamaIstaba {
 	}
 
 	private static void apskatitKonsoles(ArrayList<Object> konsoles) {
-		if (konsoles.isEmpty()) {
-			JOptionPane.showMessageDialog(null, "Sarakstā vēl nav konsoļu!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
-			return;
-		}
+		int indekss = izveletiesKonsoli(konsoles, "Konsoļu saraksts");
+		if (indekss < 0) return;
 
-		String saraksts = "";
-		for (Object objekts : konsoles) {
-			saraksts += aprakstitKonsoli(objekts) + "\n";
-		}
-
-		JOptionPane.showMessageDialog(null, saraksts, "Konsoļu saraksts", JOptionPane.INFORMATION_MESSAGE);
+		Konsole konsole = (Konsole)konsoles.get(indekss);
+		String apraksts = konsole.aprakstit();
+		JOptionPane.showMessageDialog(null, apraksts, "Konsoles īpašības", JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	private static void dzestKonsoli(ArrayList<Object> konsoles) {

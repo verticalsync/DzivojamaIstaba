@@ -12,6 +12,12 @@ public class Xbox extends Konsole {
 		this.papilduAtminaGB = papilduAtminaGB;
 	}
 
+	public String aprakstit() {
+		return super.aprakstit() + "\nGame Pass abonements: " + (gamePassAbonements ? "Jā" : "Nē")
+				+ "\nQuick Resume atbalsts: " + (atraAtsaksana ? "Jā" : "Nē")
+				+ "\nPapildu atmiņa: " + papilduAtminaGB + " GB";
+	}
+
 	public boolean irGamePassAbonements() {
 		return gamePassAbonements;
 	}

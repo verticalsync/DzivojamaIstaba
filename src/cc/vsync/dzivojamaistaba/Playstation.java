@@ -12,6 +12,12 @@ public class Playstation extends Konsole {
 		this.dualSenseEdgePults = dualSenseEdgePults;
 	}
 
+	public String aprakstit() {
+		return super.aprakstit() + "\nVR atbalsts: " + (vrAtbalsts ? "Jā" : "Nē")
+				+ "\nPlayStation Plus abonements: " + (plusAbonements ? "Jā" : "Nē")
+				+ "\nDualSense Edge pults: " + (dualSenseEdgePults ? "Jā" : "Nē");
+	}
+
 	public boolean atbalstaVR() {
 		return vrAtbalsts;
 	}
